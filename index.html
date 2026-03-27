@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Para Ti 💖 Mi Amor Eterno</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(-45deg, #ff6b9d, #c44569, #ff9ff3, #f368e0);
+    background-size: 400% 400%;
+    animation: gradientShift 15s ease infinite;
+    overflow: hidden;
+    color: white;
+    height: 100vh;
+    position: relative;
+}
+
+/* Animación de fondo */
+@keyframes gradientShift {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+/* Partículas mágicas */
+.particle {
+    position: absolute;
+    width: 4px;
+    height: 4px;
+    background: rgba(255,255,255,0.8);
+    border-radius: 50%;
+    animation: particleFloat 6s infinite linear;
+}
+
+.particle:nth-child(odd) { background: #ffeb3b; }
+.particle:nth-child(even) { background: #fff; }
+
+@keyframes particleFloat {
+    0% {
+        transform: translateY(100vh) rotate(0deg);
+        opacity: 0;
+    }
+    10% { opacity: 1; }
+    90% { opacity: 1; }
+    100% {
+        transform: translateY(-10vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+/* Estrellas mejoradas */
+.star {
+    position: absolute;
+    background: white;
+    border-radius: 50%;
+    animation: twinkle 3s infinite ease-in-out;
+}
+
+.star::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: inherit;
+    transform: scale(0);
+    animation: starburst 3s infinite ease-in-out;
+}
+
+@keyframes twinkle {
+    0%, 100% { opacity: 0; transform: scale(0.5); }
+    50% { opacity: 1; transform: scale(1.2); }
+}
+
+@keyframes starburst {
+    0%, 100% { transform: scale(0); }
+    50% { transform: scale(2); }
+}
+
+/* Pantalla de inicio */
+#inicio {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+    backdrop-filter: blur(10px);
+}
+
+#titulo {
+    font-size: clamp(2.5em, 8vw, 6em);
+    margin-bottom: 2rem;
+    background: linear-gradient(45deg, #fff, #ffeb3b, #ff6b9d);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    animation: titleGlow 2s ease-in-out infinite alternate;
+    text-shadow: 0 0 30px rgba(255,255,255,0.5);
+}
+
+@keyframes titleGlow {
+    from { filter: drop-shadow(0 0 20px #fff); }
+    to { filter: drop-shadow(0 0 40px #ffeb3b); }
+}
+
+.btn-principal {
+    padding: 20px 40px;
+    font-size: clamp(1.2em, 4vw, 1.8em);
+    border: none;
+    border-radius: 50px;
+    background: linear-gradient(45deg, #ff6b9d, #c44569);
+    color: white;
+    cursor: pointer;
+    box-shadow: 0 10px 30px rgba(255,107,157,0.4);
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.btn-principal::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
+    transition: left 0.5s;
+}
+
+.btn-principal:hover::before {
+    left: 100%;
+}
+
+.btn-principal:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 40px rgba(255,107,157,0.6);
+}
+
+/* Carta 3D */
+#carta {
+    display: none;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    perspective: 1000px;
+}
+
+.sobre-3d {
+    width: 250px;
+    height: 160px;
+    position: relative;
+    margin: 0 auto 40px;
+    cursor: pointer;
+    transform-style: preserve-3d;
+    transition: transform 0.6s;
+}
+
+.sobre-3d:hover {
+    transform: rotateY(10deg) rotateX(5deg);
+}
+
+.sobre-frente, .sobre-atras {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    border-radius: 15px;
+    backface-visibility: hidden;
+}
+
+.sobre-frente {
+    background: linear-gradient(145deg, #fff, #f0f0f0);
+    box-shadow: 
+        0 20px 40px rgba(0,0,0,0.2),
+        inset 0 1px 0 rgba(255,255,255,0.8);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.2em;
+    font-weight: bold;
+    color: #ff4d6d;
+}
+
+.sobre-pestaña {
+    position: absolute;
+    top: -40px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 0;
+    height: 0;
+    border-left: 75px solid transparent;
+    border-right: 75px solid transparent;
+    border-bottom: 40px solid #ff4d6d;
+    filter: drop-shadow(0 5px 10px rgba(255,77,109,0.4));
+}
+
+.sobre-abierto {
+    animation: openLetter 1s ease-out;
+}
+
+@keyframes openLetter {
+    0% { transform: rotateX(0deg); }
+    50% { transform: rotateX(-90deg); }
+    100% { transform: rotateX(-180deg); }
+}
+
+/* Mensaje */
+#mensaje {
+    background: rgba(255,255,255,0.15);
+    backdrop-filter: blur(20px);
+    border-radius: 25px;
+    padding: 30px;
+    margin: 30px auto;
+    max-width: 600px;
+    font-size: 1.4em;
+    line-height: 1.6;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+    min-height: 150px;
+    border: 1px solid rgba(255,255,255,0.2);
+    animation: messageAppear 1s ease-out;
+}
+
+@keyframes messageAppear {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.caracter-escribiendo::after {
+    content: '|';
+    animation: blink 1s infinite;
+}
+
+@keyframes blink {
+    0%, 50% { opacity: 1; }
+    51%, 100% { opacity: 0; }
+}
+
+/* Botones */
+.btn {
+    padding: 15px 30px;
+    border: none;
+    border-radius: 30px;
+    background: linear-gradient(45deg, #ff9ff3, #f368e0);
+    color: white;
+    font-size: 1.1em;
+    cursor: pointer;
+    margin: 10px;
+    box-shadow: 0 8px 25px rgba(243,104,224,0.4);
+    transition: all 0.3s ease;
+}
+
+.btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 35px rgba(243,104,224,0.6);
+}
+
+/* Corazones flotantes mejorados */
+.heart {
+    position: absolute;
+    font-size: clamp(20px, 3vw, 35px);
+    pointer-events: none;
+    z-index: 10;
+    animation: heartFloat 4s infinite linear;
+}
+
+@keyframes heartFloat {
+    0% {
+        transform: translateY(100vh) rotate(0deg) scale(0);
+        opacity: 0;
+    }
+    10% { opacity: 1; transform: scale(1); }
+    90% { opacity: 1; }
+    100% {
+        transform: translateY(-20vh) rotate(360deg) scale(1.2);
+        opacity: 0;
+    }
+}
+
+/* Pantalla final */
+#final {
+    display: none;
+    text-align: center;
+    animation: finalAppear 2s ease-out;
+    font-size: clamp(1.5em, 5vw, 2.5em);
+}
+
+#final h2 {
+    background: linear-gradient(45deg, #fff, #ffeb3b);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 20px;
+    animation: pulse 2s infinite;
+}
+
+@keyframes finalAppear {
+    from { opacity: 0; transform: scale(0.8) translateY(50px); }
+    to { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+@keyframes pulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    #mensaje { font-size: 1.2em; padding: 20px; }
+    .sobre-frente { font-size: 1em; }
+}
+</style>
+</head>
+
+<body>
+    <!-- Partículas -->
+    <div id="particles"></div>
+
+    <!-- Pantalla inicio -->
+    <div id="inicio">
+        <h1 id="titulo">💖 Hola mi amor 💖</h1>
+        <button class="btn-principal" onclick="entrar()">✨ Tócame para empezar ✨</button>
+    </div>
+
+    <!-- Carta -->
+    <div id="carta">
+        <div class="sobre-3d" id="sobre" onclick="abrirCarta()">
+            <div class="sobre-pestaña"></div>
+            <div class="sobre-frente">💌 Carta de Amor 💌</div>
+        </div>
+        
+        <div id="mensaje"></div>
+        
+        <button class="btn" onclick="sorpresa()">🎁 ¡Sorpresa especial! 🎁</button>
+        <div id="final"></div>
+    </div>
+
+    <script>
+        // Fuentes Google Fonts
+        const link = document.createElement('link');
+        link.href = 'https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap';
+        link.rel = 'stylesheet';
+        document.head.appendChild(link);
+
+        // Crear partículas
+        function crearParticulas() {
+            const particles = document.getElementById('particles');
+            for(let i = 0; i < 80; i++) {
+                setTimeout(() => {
+                    let p = document.createElement('div');
+                    p.className = 'particle';
+                    p.style.left = Math.random() * 100 + 'vw';
+                    p.style.animationDuration = (Math.random() * 3 + 4) + 's';
+                    p.style.animationDelay = Math.random() * 2 + 's';
+                    particles.appendChild(p);
+                    
+                    setTimeout(() => p.remove(), 7000);
+                }, i * 50);
+            }
+        }
+        crearParticulas();
+        setInterval(crearParticulas, 8000);
+
+        // Estrellas
+        for(let i = 0; i < 60; i++) {
+            let star = document.createElement('div');
+            star.className = 'star';
+            star.style.left = Math.random() * 100 + 'vw';
+            star.style.top = Math.random() * 100 + 'vh';
+            star.style.width = star.style.height = (Math.random() * 3 + 1) + 'px';
+            star.style.animationDelay = Math.random() * 3 + 's';
+            document.body.appendChild(star);
+        }
+
+        // Entrar
+        function entrar() {
+            document.getElementById('inicio').style.opacity = '0';
+            setTimeout(() => {
+                document.getElementById('inicio').style.display = 'none';
+                document.getElementById('carta').style.display = 'block';
+                document.getElementById('musica').volume = 0.3;
+                document.getElementById('musica').play().catch(e => console.log('Audio no disponible'));
+            }, 500);
+        }
+
+        // Mensaje mejorado
+        const texto = `💖 Mi amor preciosa 💖
+
+Desde que llegaste a mi vida, todo tiene más color 🌈
+Cada latido de mi corazón lleva tu nombre ❤️
+Eres mi sol en los días grises ☀️
+Mi refugio en las tormentas 🏠
+Mi razón para sonreír todos los días 😊
+Prometo cuidarte, amarte y hacerte feliz SIEMPRE 💍✨`;
+
+        let i = 0;
+        function abrirCarta() {
+            const sobre = document.getElementById('sobre');
+            const mensaje = document.getElementById('mensaje');
+            
+            sobre.classList.add('sobre-abierto');
+            
+            setTimeout(() => {
+                let intervalo = setInterval(() => {
+                    if(i < texto.length) {
+                        mensaje.innerHTML = texto.slice(0, i + 1);
+                        i++;
+                    } else {
+                        clearInterval(intervalo);
+                        mensaje.classList.add('caracter-escribiendo');
+                        setTimeout(() => mensaje.classList.remove('caracter-escribiendo'), 2000);
+                    }
+                }, 60);
+            }, 800);
+        }
+
+        // Corazones mejorados
+        function crearCorazon() {
+            let heart = document.createElement('div');
+            heart.className = 'heart';
+            heart.innerHTML = ['💖', '💕', '💗', '💝', '✨'][Math.floor(Math.random() * 5)];
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.animationDuration = (Math.random() * 3 + 3) + 's';
+            heart.style.fontSize = (Math.random() * 20 + 20) + 'px';
+            document.body.appendChild(heart);
+            
+            setTimeout(() => heart.remove(), 5000);
+        }
+        setInterval(crearCorazon, 200);
+
+        // Sorpresa final
+        function sorpresa() {
+            document.getElementById('final').style.display = 'block';
+            document.getElementById('final').innerHTML = `
+                <h2>💍 ¡Eres mi TODO! 💍</h2>
+                <p>Te amo más que a las estrellas del cielo 🌟<br>
+                Prometo hacerte la persona más feliz del mundo 🌍<br><br>
+                💖 PARA SIEMPRE CONTIGO 💖</p>
+            `;
+            
+            // Efecto de confeti
+            for(let i = 0; i < 100; i++) {
+                setTimeout(() => crearCorazon(), i * 30);
+            }
+        }
+
+        // Efectos continuos
+        setInterval(() => {
+            if(Math.random() > 0.7) crearCorazon();
+        }, 100);
+    </script>
+</body>
+</html>
